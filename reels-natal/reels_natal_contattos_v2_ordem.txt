@@ -1,0 +1,69 @@
+   0.0s  intro                           -> bolt
+   3.0s  photo  10.45.23                 -> bolt
+   4.0s  photo  10.45.23 (1)             -> slide
+   5.0s  photo  10.45.24                 -> flip
+   6.0s  photo  10.45.24 (1)             -> iris
+   7.0s  photo  10.45.25                 -> drop
+   8.0s  photo  10.45.25 (1)             -> strips
+   9.0s  photo  10.45.26                 -> zoom
+  10.0s  photo  10.45.26 (1)             -> swipe
+  11.0s  photo  10.45.27                 -> flash
+  12.0s  photo  10.45.27 (1)             -> shutter
+  13.0s  photo  10.45.29                 -> spin
+  14.0s  photo  10.45.30                 -> bolt
+  15.0s  photo  10.45.30 (1)             -> slide
+  16.0s  photo  10.45.30 (2)             -> flip
+  17.0s  photo  10.45.30 (3)             -> iris
+  18.0s  photo  10.45.30 (4)             -> swipe
+  19.0s  chap   UM SÓ / TIME             -> bolt
+  20.5s  photo  10.45.31                 -> drop
+  21.5s  photo  10.45.31 (1)             -> strips
+  22.5s  photo  10.45.31 (2)             -> zoom
+  23.5s  photo  10.45.31 (3)             -> swipe
+  24.5s  photo  10.45.31 (4)             -> flash
+  25.5s  photo  10.45.35                 -> shutter
+  26.5s  photo  10.45.35 (1)             -> spin
+  27.5s  photo  10.45.47                 -> bolt
+  28.5s  photo  10.45.48                 -> slide
+  29.5s  photo  10.45.56                 -> flip
+  30.5s  photo  10.45.56 (1)             -> iris
+  31.5s  photo  10.47.07                 -> drop
+  32.5s  photo  10.47.07 (1)             -> strips
+  33.5s  photo  10.47.08                 -> zoom
+  34.5s  photo  10.47.20                 -> swipe
+  35.5s  photo  10.47.21                 -> swipe
+  36.5s  chap   GRATIDÃO EM / CADA SORRISO -> bolt
+  38.0s  photo  10.47.25                 -> flash
+  39.0s  photo  10.47.41                 -> shutter
+  40.0s  photo  10.47.44                 -> spin
+  41.0s  photo  10.47.52                 -> bolt
+  42.0s  photo  10.49.35                 -> slide
+  43.0s  photo  10.49.35 (1)             -> flip
+  44.0s  photo  10.49.36                 -> iris
+  45.0s  photo  10.49.36 (1)             -> drop
+  46.0s  photo  10.49.36 (2)             -> strips
+  47.0s  photo  10.49.36 (3)             -> zoom
+  48.0s  photo  10.49.36 (4)             -> swipe
+  49.0s  photo  10.49.37                 -> flash
+  50.0s  photo  10.49.37 (1)             -> shutter
+  51.0s  photo  10.49.37 (2)             -> spin
+  52.0s  photo  10.49.37 (3)             -> bolt
+  53.0s  photo  10.49.37 (4)             -> swipe
+  54.0s  chap   JUNTOS / NO NATAL        -> bolt
+  55.5s  photo  10.49.38 (1)             -> slide
+  56.5s  photo  10.49.38 (2)             -> flip
+  57.5s  photo  10.49.38 (3)             -> iris
+  58.5s  photo  10.49.38 (4)             -> drop
+  59.5s  photo  10.49.39                 -> strips
+  60.5s  photo  10.49.40                 -> zoom
+  61.5s  photo  10.49.40 (1)             -> swipe
+  62.5s  photo  10.49.41                 -> flash
+  63.5s  photo  10.49.41 (1)             -> shutter
+  64.5s  photo  10.50.03                 -> spin
+  65.5s  photo  10.50.04                 -> bolt
+  66.5s  photo  10.50.04 (1)             -> slide
+  67.5s  photo  10.50.04 (2)             -> flip
+  68.5s  photo  10.50.05                 -> iris
+  69.5s  photo  10.50.05 (1)             -> drop
+  70.5s  photo  10.50.06                 -> flash
+  71.5s  outro                           -> 
