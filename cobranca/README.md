@@ -187,3 +187,13 @@ modo live, dashboard e importação. As linhas `ERROR` da saída são testes neg
   responsabilidade da operação. Revise com o jurídico.
 - Mensagens presas em “enviando” por mais de 15 min (queda da função no meio do envio) viram
   **falha** em vez de serem reenviadas, para não arriscar duplicidade.
+
+## Hospedagem no Vercel
+
+- Projeto: `paganos` (time CONTATTOS)
+- Root Directory: `cobranca`
+- Production Branch: a branch que contém a pasta `cobranca/`
+- Variáveis de ambiente (públicas): `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- Depois do primeiro deploy, cadastre a URL do Vercel no Supabase
+  (*Authentication → URL Configuration*: Site URL e Redirect URLs com `/**`)
+  e no secret `APP_ORIGIN` das Edge Functions.
