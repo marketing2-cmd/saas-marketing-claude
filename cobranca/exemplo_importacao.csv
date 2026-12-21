@@ -1,0 +1,4 @@
+Cliente;CPF/CNPJ;Celular;E-mail;Valor (R$);Vencimento;Descrição;Nº;Link de pagamento;Situação;Autoriza WhatsApp
+Maria da Silva;123.456.789-09;(11) 98888-0001;maria@exemplo.com;1.250,00;10/01/2027;Mensalidade janeiro;T-1001;https://pague.exemplo/t1001;Em aberto;sim
+João Pereira;987.654.321-00;(21) 97777-0002;;350,90;05/01/2027;Parcela 2/6;T-1002;https://pague.exemplo/t1002;Em aberto;sim
+Comercial ABC Ltda;12.345.678/0001-90;(31) 3333-4444;financeiro@abc.com;4.800,00;20/12/2026;Contrato anual;T-1003;;Pago;não

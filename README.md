@@ -1,5 +1,8 @@
 # Marketing OS — Contattos+
 
+> Este repositório também contém um sistema separado de **cobrança automática por WhatsApp**
+> (Supabase + Z-API) na pasta [`cobranca/`](cobranca/README.md). Ele tem dependências, banco e deploy próprios.
+
 Port do componente React `marketing_os.jsx` (feito originalmente para o ambiente de
 artifacts do Claude.ai) para uma aplicação Next.js real, com Postgres/Supabase no lugar
 da API `window.storage` do sandbox.

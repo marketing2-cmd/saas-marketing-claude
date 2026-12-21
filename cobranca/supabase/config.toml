@@ -1,0 +1,24 @@
+# Trecho de configuração do projeto Supabase relevante para este sistema.
+# (Se você já tem um config.toml gerado por `supabase init`, copie só as seções abaixo.)
+project_id = "cobranca-whatsapp"
+
+[api]
+schemas = ["public"]
+
+[auth]
+site_url = "http://localhost:3000"
+enable_signup = true
+
+# O cron e a Z-API não enviam JWT do Supabase: essas funções validam
+# um secret próprio (x-cron-secret / ?secret=) ou o JWT do usuário no código.
+[functions.automation-runner]
+verify_jwt = false
+
+[functions.zapi-webhook]
+verify_jwt = false
+
+[functions.track-click]
+verify_jwt = false
+
+[functions.send-test]
+verify_jwt = false
