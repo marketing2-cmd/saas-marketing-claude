@@ -1,8 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { Plus, Search, ShieldOff, ShieldCheck, PauseCircle, Upload } from "lucide-react";
+import { Plus, Search, ShieldOff, ShieldCheck, PauseCircle } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase/client";
-import Link from "next/link";
 import { useApp } from "@/components/AppContext";
 import { Badge, Empty, Field, Modal, PageHeader } from "@/components/ui";
 import { brl, dateBR, dateTimeBR, phoneBR, INVOICE_STATUS } from "@/lib/format";
@@ -81,7 +80,6 @@ export default function Clientes() {
   return (
     <div>
       <PageHeader title="Clientes">
-        {canEdit && <Link href="/importar" className="btn-secondary"><Upload size={16} /> Importar planilha</Link>}
         {canEdit && <button className="btn-primary" onClick={() => { setErr(null); setEdit({ ...EMPTY }); }}><Plus size={16} /> Novo cliente</button>}
       </PageHeader>
 
