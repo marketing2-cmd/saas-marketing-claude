@@ -59,7 +59,7 @@ export default function Mensagens() {
 
   return (
     <div>
-      <PageHeader title="Histórico de mensagens" subtitle="Enviadas, entregues, lidas, clicadas e respondidas (quando o WhatsApp informa)" />
+      <PageHeader title="Histórico de mensagens" />
 
       <div className="mb-3 flex gap-1 border-b">
         {[["out", "Enviadas pelo sistema"], ["in", "Recebidas dos clientes"]].map(([k, l]) => (

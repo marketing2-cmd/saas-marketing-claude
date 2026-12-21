@@ -23,6 +23,15 @@ const CHECKLIST = [
 
 export default function Configuracoes() {
   const { settings, reloadSettings, isAdmin } = useApp();
+  const [running, setRunning] = useState(false);
+  async function runNow() {
+    setRunning(true);
+    try {
+      const r = await callFunction("automation-runner", { source: "manual" });
+      alert(`Planejadas: ${r.planned} · Enviadas: ${r.sent} · Falhas: ${r.failed}${r.note ? `\n${r.note}` : ""}`);
+    } catch (e) { alert(e.message); }
+    setRunning(false);
+  }
   const [s, setS] = useState(null);
   const [msg, setMsg] = useState(null);
   const [status, setStatus] = useState(null);
@@ -61,9 +70,12 @@ export default function Configuracoes() {
 
   const set = (k) => (e) => setS({ ...s, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
 
+  if (!isAdmin) return <div className="card p-6 text-sm text-slate-600">Apenas administradores.</div>;
+
   return (
     <div className="space-y-4">
-      <PageHeader title="Configurações" subtitle="Envio, horários, limites e integração">
+      <PageHeader title="Configurações">
+        <button className="btn-secondary" disabled={running} onClick={runNow}>{running ? "Executando…" : "Executar automação agora"}</button>
         <button className="btn-primary" onClick={() => save()}>Salvar</button>
       </PageHeader>
       {msg && <Alert kind={msg.kind}>{msg.text}</Alert>}

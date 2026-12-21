@@ -3,8 +3,8 @@ import { NextResponse } from "next/server";
 
 const PUBLIC_PATHS = ["/login"];
 
-// Gate de páginas: sem sessão -> /login; papel "pending" ou "rejected" -> /aguardando.
-// A segurança real dos dados é o RLS no banco; isto só organiza a navegação.
+// Só confere a sessão (sem consultar o banco, para a navegação ficar rápida).
+// Papel pendente/recusado é tratado em (app)/layout.jsx; os dados são protegidos pelo RLS.
 export async function proxy(request) {
   let response = NextResponse.next({ request });
   const supabase = createServerClient(
@@ -34,21 +34,7 @@ export async function proxy(request) {
 
   if (!claims) return PUBLIC_PATHS.includes(pathname) ? response : redirect("/login");
 
-  const { data: profile } = await supabase.from("profiles").select("role").eq("id", claims.sub).maybeSingle();
-  const role = profile?.role ?? "pending";
-
-  if (role === "pending") return pathname === "/aguardando" ? response : redirect("/aguardando");
-  if (role === "rejected") {
-    if (pathname === "/aguardando") return response;
-    const url = request.nextUrl.clone();
-    url.pathname = "/aguardando";
-    url.search = "?recusado=1";
-    return NextResponse.redirect(url);
-  }
-  if (PUBLIC_PATHS.includes(pathname) || pathname === "/aguardando") return redirect("/");
-  if (["/usuarios", "/configuracoes"].some((p) => pathname.startsWith(p)) && role !== "admin") {
-    return redirect("/");
-  }
+  if (PUBLIC_PATHS.includes(pathname)) return redirect("/");
   return response;
 }
 

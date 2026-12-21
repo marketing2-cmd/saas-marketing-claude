@@ -83,7 +83,7 @@ export default function Importar() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Importar planilha" subtitle="Excel (.xlsx) ou CSV com clientes e, opcionalmente, cobranças" />
+      <PageHeader title="Importar planilha" />
 
       <div className="card">
         <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-slate-300 p-8 text-center hover:bg-slate-50">

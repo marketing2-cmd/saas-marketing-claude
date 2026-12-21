@@ -1,7 +1,8 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { Plus, CheckCircle2, PauseCircle, PlayCircle } from "lucide-react";
+import { Plus, CheckCircle2, PauseCircle, PlayCircle, Upload } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import Link from "next/link";
 import { useApp } from "@/components/AppContext";
 import { Badge, Empty, Field, Modal, PageHeader } from "@/components/ui";
 import { brl, dateBR, dateTimeBR, phoneBR, INVOICE_STATUS } from "@/lib/format";
@@ -66,7 +67,8 @@ export default function Cobrancas() {
 
   return (
     <div>
-      <PageHeader title="Cobranças" subtitle={`${list.length} cobranças · ${brl(total)}`}>
+      <PageHeader title="Cobranças" subtitle={`${list.length} cobranças`}>
+        {canEdit && <Link href="/importar" className="btn-secondary"><Upload size={16} /> Importar planilha</Link>}
         {canEdit && <button className="btn-primary" onClick={() => openEdit(null)}><Plus size={16} /> Nova cobrança</button>}
       </PageHeader>
 

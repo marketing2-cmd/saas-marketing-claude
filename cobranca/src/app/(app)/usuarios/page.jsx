@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Check, X, UserCheck, Clock } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useApp } from "@/components/AppContext";
-import { Alert, Badge, PageHeader } from "@/components/ui";
+import { Badge, PageHeader } from "@/components/ui";
 import { dateTimeBR } from "@/lib/format";
 
 const ROLES = { viewer: "Leitura", operator: "Operador", admin: "Administrador" };
@@ -21,7 +21,7 @@ function initials(u) {
 }
 
 export default function Usuarios() {
-  const { profile, reloadPending } = useApp();
+  const { profile, reloadPending, isAdmin } = useApp();
   const sb = supabaseBrowser();
   const [list, setList] = useState([]);
   const [chosen, setChosen] = useState({}); // papel escolhido para cada pedido
@@ -49,9 +49,11 @@ export default function Usuarios() {
   const pending = list.filter((u) => u.role === "pending").reverse(); // mais antigos primeiro
   const others = list.filter((u) => u.role !== "pending");
 
+  if (!isAdmin) return <div className="card p-6 text-sm text-slate-600">Apenas administradores.</div>;
+
   return (
     <div>
-      <PageHeader title="Usuários e acessos" subtitle="Aprove quem pode entrar no sistema e defina o que cada pessoa pode fazer" />
+      <PageHeader title="Usuários e acessos" />
 
       <section className="card mb-5 p-0">
         <div className="flex flex-wrap items-center gap-2 border-b border-neutral-100 px-4 py-3">
@@ -97,11 +99,6 @@ export default function Usuarios() {
         )}
       </section>
 
-      <Alert kind="info">
-        <b>Leitura</b>: vê tudo, não altera. <b>Operador</b>: clientes, cobranças, importação e modelos (sem aprovar).
-        <b> Administrador</b>: aprova modelos, régua, configurações, pausa geral e acessos. Recusados não entram no sistema,
-        mas podem ser liberados depois.
-      </Alert>
 
       <div className="card mt-4 overflow-x-auto p-0">
         <table className="w-full">

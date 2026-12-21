@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Plus, GitBranch, Clock, CalendarDays } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useApp } from "@/components/AppContext";
-import { Alert, Badge, Empty, Field, Modal, PageHeader } from "@/components/ui";
+import { Badge, Empty, Field, Modal, PageHeader } from "@/components/ui";
 import { CONDITIONS, WEEKDAYS, offsetLabel, previewTemplate } from "@/lib/format";
 
 const EMPTY = {
@@ -68,21 +68,11 @@ export default function Regua() {
 
   return (
     <div>
-      <PageHeader title="Régua de automação" subtitle="Quando, o quê e sob qual condição cada lembrete é enviado">
+      <PageHeader title="Régua de automação">
         {isAdmin && <button className="btn-primary" onClick={() => { setErr(null); setEdit({ ...EMPTY, template_id: templates.find((t) => t.status === "approved")?.id || "" }); }}><Plus size={16} /> Nova etapa</button>}
       </PageHeader>
 
-      <div className="mb-4 space-y-2">
-        <Alert kind="info">
-          Cada etapa dispara no máximo <b>uma vez por cobrança</b>. A régua só considera cobranças <b>em aberto</b> de clientes com
-          <b> permissão de contato</b>, e para sozinha quando a cobrança é paga, cancelada, pausada ou o cliente responde “já paguei”.
-          Janela global: {settings?.window_start?.slice(0, 5)}–{settings?.window_end?.slice(0, 5)}, máx. {settings?.max_messages_per_customer_day} msg/cliente/dia.
-        </Alert>
-        <Alert kind="warn">
-          “Abriu” depende da confirmação de leitura do cliente (se desativada, a mensagem nunca aparece como lida). “Clicou” vem do
-          link de pagamento rastreado ou de um botão respondido.
-        </Alert>
-      </div>
+      <p className="mb-4 text-sm text-slate-500">Cada etapa envia uma vez por cobrança em aberto e para sozinha quando é paga.</p>
 
       {!rules.length && <Empty>Nenhuma etapa. Crie a primeira — por exemplo “3 dias antes do vencimento”.</Empty>}
 

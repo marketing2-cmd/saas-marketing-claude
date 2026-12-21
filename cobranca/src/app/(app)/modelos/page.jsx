@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Plus, Trash2, CheckCircle2 } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useApp } from "@/components/AppContext";
-import { Alert, Badge, Empty, Field, Modal, PageHeader } from "@/components/ui";
+import { Badge, Empty, Field, Modal, PageHeader } from "@/components/ui";
 import { dateTimeBR, previewTemplate, TEMPLATE_VARS } from "@/lib/format";
 
 const STATUS = {
@@ -64,14 +64,10 @@ export default function Modelos() {
 
   return (
     <div>
-      <PageHeader title="Modelos de mensagem" subtitle="Só modelos aprovados por um administrador são usados pela régua">
+      <PageHeader title="Modelos de mensagem">
         {canEdit && <button className="btn-primary" onClick={() => { setErr(null); setEdit({ name: "", body: "", buttons: [] }); }}><Plus size={16} /> Novo modelo</button>}
       </PageHeader>
 
-      <Alert kind="info">
-        Escreva mensagens curtas, com identificação da empresa, valor, vencimento e o número de atendimento humano —
-        este número é só de avisos. Editar um modelo aprovado o devolve para rascunho (precisa de nova aprovação).
-      </Alert>
 
       <div className="mt-4 grid gap-3 md:grid-cols-2">
         {list.map((t) => (
