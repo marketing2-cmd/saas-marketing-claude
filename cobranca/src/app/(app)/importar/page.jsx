@@ -87,7 +87,7 @@ export default function Importar() {
 
       <div className="card">
         <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-slate-300 p-8 text-center hover:bg-slate-50">
-          <FileSpreadsheet size={32} className="text-emerald-700" />
+          <FileSpreadsheet size={32} className="text-brand-700" />
           <span className="text-sm">{file ? file.name : "Clique para escolher o arquivo"}</span>
           <span className="text-xs text-slate-500">
             Uma linha por cobrança (ou por cliente). Colunas reconhecidas: nome, telefone/celular, CPF/CNPJ, código, e-mail,

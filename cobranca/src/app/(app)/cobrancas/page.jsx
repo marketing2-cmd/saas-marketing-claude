@@ -111,7 +111,7 @@ export default function Cobrancas() {
                   <td className="td whitespace-nowrap text-right">
                     {canEdit && i.status === "open" && (
                       <>
-                        <button title="Confirmar pagamento (interrompe a régua)" className="btn-ghost px-2 py-1 text-emerald-700"
+                        <button title="Confirmar pagamento (interrompe a régua)" className="btn-ghost px-2 py-1 text-brand-700"
                           onClick={() => quick(i, { status: "paid", payment_claimed_at: i.payment_claimed_at }, `Confirmar pagamento de ${brl(i.amount)} de ${i.customer_name}? As notificações serão interrompidas.`)}>
                           <CheckCircle2 size={16} />
                         </button>

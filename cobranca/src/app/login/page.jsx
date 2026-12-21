@@ -29,10 +29,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
+    <div className="flex min-h-screen items-center justify-center bg-ink p-4"
+      style={{ backgroundImage: "radial-gradient(80% 80% at 100% 0%, rgba(255,90,31,.45), rgba(255,90,31,0) 60%)" }}>
       <form onSubmit={submit} className="card w-full max-w-sm space-y-3">
         <div>
-          <h1 className="text-lg font-semibold text-emerald-800">Cobrança WhatsApp</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">PAGANÓS<span className="text-brand-500">+</span></h1>
           <p className="text-sm text-slate-500">{mode === "login" ? "Entre com sua conta" : "Solicite acesso"}</p>
         </div>
         {mode === "signup" && (
@@ -42,7 +43,7 @@ export default function LoginPage() {
         <input className="input" type="password" placeholder="Senha" minLength={8}
           autoComplete={mode === "login" ? "current-password" : "new-password"}
           value={password} onChange={(e) => setPassword(e.target.value)} required />
-        {msg && <div className={`text-sm ${msg.kind === "error" ? "text-red-700" : "text-emerald-700"}`}>{msg.text}</div>}
+        {msg && <div className={`text-sm ${msg.kind === "error" ? "text-red-700" : "text-brand-700"}`}>{msg.text}</div>}
         <button className="btn-primary w-full" disabled={busy}>{mode === "login" ? "Entrar" : "Criar conta"}</button>
         <button type="button" className="btn-ghost w-full text-xs" onClick={() => { setMode(mode === "login" ? "signup" : "login"); setMsg(null); }}>
           {mode === "login" ? "Não tem conta? Solicitar acesso" : "Já tenho conta"}

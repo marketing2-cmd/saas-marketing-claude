@@ -1,4 +1,4 @@
-# Cobrança WhatsApp
+# PAGANÓS+
 
 Sistema web de gestão financeira com régua de cobrança automática pelo WhatsApp (Z-API),
 usando **Supabase** (Postgres, Auth, Edge Functions e Cron), **sem n8n**.

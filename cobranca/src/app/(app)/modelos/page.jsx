@@ -8,7 +8,7 @@ import { dateTimeBR, previewTemplate, TEMPLATE_VARS } from "@/lib/format";
 
 const STATUS = {
   draft: { label: "Rascunho", cls: "bg-amber-100 text-amber-800" },
-  approved: { label: "Aprovado", cls: "bg-emerald-100 text-emerald-800" },
+  approved: { label: "Aprovado", cls: "bg-brand-100 text-brand-800" },
   archived: { label: "Arquivado", cls: "bg-slate-200 text-slate-600" },
 };
 

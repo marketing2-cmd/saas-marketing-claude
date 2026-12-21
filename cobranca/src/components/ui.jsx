@@ -39,10 +39,10 @@ export function Field({ label, children, hint }) {
 
 export function PageHeader({ title, subtitle, children }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[radial-gradient(120%_140%_at_100%_0%,#FFB27A_0%,rgba(255,178,122,0)_45%),linear-gradient(105deg,#0A0A0A_0%,#2A1308_38%,#FF5A1F_100%)] px-6 py-5 text-white">
       <div>
-        <h1 className="text-xl font-semibold text-slate-900">{title}</h1>
-        {subtitle && <p className="text-sm text-slate-500">{subtitle}</p>}
+        <h1 className="text-2xl font-extrabold tracking-tight">{title}</h1>
+        {subtitle && <p className="text-sm text-white/80">{subtitle}</p>}
       </div>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
@@ -54,7 +54,7 @@ export function Alert({ kind = "info", children }) {
     info: "border-sky-200 bg-sky-50 text-sky-900",
     warn: "border-amber-200 bg-amber-50 text-amber-900",
     error: "border-red-200 bg-red-50 text-red-900",
-    ok: "border-emerald-200 bg-emerald-50 text-emerald-900",
+    ok: "border-brand-200 bg-brand-50 text-brand-900",
   }[kind];
   return <div className={`rounded-md border px-3 py-2 text-sm ${cls}`}>{children}</div>;
 }
@@ -64,7 +64,7 @@ export function Empty({ children }) {
 }
 
 export function Stat({ label, value, sub, tone = "slate" }) {
-  const tones = { slate: "text-slate-900", red: "text-red-700", green: "text-emerald-700", blue: "text-sky-700", amber: "text-amber-700" };
+  const tones = { slate: "text-slate-900", red: "text-red-700", green: "text-brand-700", blue: "text-sky-700", amber: "text-amber-700" };
   return (
     <div className="card">
       <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</div>

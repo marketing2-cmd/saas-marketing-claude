@@ -48,7 +48,7 @@ function PauseButton() {
         disabled={!isAdmin || busy}
         title={isAdmin ? "" : "Apenas administradores"}
         onClick={() => (paused ? toggle(false) : setConfirm(true))}
-        className={paused ? "btn bg-emerald-600 text-white hover:bg-emerald-700" : "btn bg-red-600 text-white hover:bg-red-700"}
+        className={paused ? "btn bg-brand-500 font-semibold text-ink hover:bg-brand-400" : "btn bg-red-700 font-semibold text-white hover:bg-red-800"}
       >
         {paused ? <Play size={16} /> : <Pause size={16} />}
         {paused ? "Retomar automações" : "Pausar todas as automações"}
@@ -85,26 +85,29 @@ export default function Shell({ children }) {
 
   return (
     <div className="flex min-h-screen">
-      <aside className={`${open ? "block" : "hidden"} fixed inset-y-0 z-40 w-64 flex-col border-r border-slate-200 bg-white md:static md:flex`}>
-        <div className="border-b px-4 py-4">
-          <div className="font-semibold text-emerald-800">Cobrança WhatsApp</div>
-          <div className="truncate text-xs text-slate-500">{settings?.company_name}</div>
+      <aside className={`${open ? "block" : "hidden"} fixed inset-y-0 z-40 w-64 flex-col bg-ink text-white md:static md:flex`}>
+        <div className="px-5 pb-3 pt-5 text-xl font-extrabold tracking-tight">
+          PAGANÓS<span className="text-brand-500">+</span>
+        </div>
+        <div className="mx-3 mb-3 rounded-xl bg-gradient-to-r from-brand-500 to-brand-400 px-3 py-2.5 text-ink">
+          <div className="truncate text-sm font-bold">{settings?.company_name}</div>
+          <div className="text-xs font-medium">{mode ? `Modo ${mode.label.toLowerCase()}` : ""}</div>
         </div>
         <nav className="flex-1 space-y-0.5 p-2">
           {items.map(({ href, label, icon: Icon }) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <Link key={href} href={href} onClick={() => setOpen(false)}
-                className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm ${active ? "bg-emerald-50 font-medium text-emerald-800" : "text-slate-600 hover:bg-slate-50"}`}>
+                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${active ? "bg-brand-500 font-bold text-ink shadow-[0_8px_20px_-10px_rgba(255,90,31,.8)]" : "text-neutral-400 hover:bg-neutral-900 hover:text-white"}`}>
                 <Icon size={16} /> {label}
               </Link>
             );
           })}
         </nav>
-        <div className="border-t p-3 text-xs text-slate-500">
-          <div className="truncate">{profile?.email}</div>
+        <div className="border-t border-neutral-800 p-3 text-xs text-neutral-400">
+          <div className="truncate font-semibold text-white">{profile?.email}</div>
           <div className="mb-2 capitalize">{{ admin: "Administrador", operator: "Operador", viewer: "Leitura" }[profile?.role]}</div>
-          <button className="btn-ghost w-full justify-start px-2" onClick={logout}><LogOut size={14} /> Sair</button>
+          <button className="btn w-full justify-start px-2 text-neutral-400 hover:bg-neutral-900 hover:text-white" onClick={logout}><LogOut size={14} /> Sair</button>
         </div>
       </aside>
 
@@ -114,7 +117,7 @@ export default function Shell({ children }) {
           {mode && <Badge cls={mode.cls} title={mode.hint}>Modo: {mode.label}</Badge>}
           {settings?.automations_paused
             ? <Badge cls="bg-red-100 text-red-800">Automações pausadas{settings.paused_reason ? ` — ${settings.paused_reason}` : ""}</Badge>
-            : <Badge cls="bg-emerald-100 text-emerald-800">Automações ativas</Badge>}
+            : <Badge cls="bg-brand-100 text-brand-800">Automações ativas</Badge>}
           <div className="ml-auto"><PauseButton /></div>
         </header>
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-6">{children}</main>

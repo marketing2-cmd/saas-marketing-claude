@@ -72,7 +72,7 @@ export default function Configuracoes() {
         <h2 className="font-semibold">Modo de envio</h2>
         <div className="grid gap-2 sm:grid-cols-3">
           {Object.entries(MODE).map(([k, v]) => (
-            <label key={k} className={`cursor-pointer rounded-md border p-3 ${s.send_mode === k ? "border-emerald-600 ring-2 ring-emerald-100" : "border-slate-200"}`}>
+            <label key={k} className={`cursor-pointer rounded-md border p-3 ${s.send_mode === k ? "border-brand-600 ring-2 ring-brand-100" : "border-slate-200"}`}>
               <input type="radio" name="mode" className="mr-2" checked={s.send_mode === k} onChange={() => setS({ ...s, send_mode: k })} />
               <Badge cls={v.cls}>{v.label}</Badge>
               <p className="mt-1 text-xs text-slate-500">{v.hint}</p>
@@ -123,7 +123,7 @@ export default function Configuracoes() {
           <div className="flex flex-wrap gap-1">
             {WEEKDAYS.map(([n, l]) => (
               <button type="button" key={n} onClick={() => setS({ ...s, allowed_weekdays: s.allowed_weekdays.includes(n) ? s.allowed_weekdays.filter((x) => x !== n) : [...s.allowed_weekdays, n].sort() })}
-                className={`rounded px-2 py-1 text-xs ${s.allowed_weekdays.includes(n) ? "bg-emerald-700 text-white" : "bg-slate-100"}`}>{l}</button>
+                className={`rounded px-2 py-1 text-xs ${s.allowed_weekdays.includes(n) ? "bg-brand-700 text-white" : "bg-slate-100"}`}>{l}</button>
             ))}
           </div>
         </div>
@@ -151,11 +151,11 @@ export default function Configuracoes() {
         <p className="text-xs text-slate-500">As credenciais ficam só nos secrets das Edge Functions do Supabase — nunca neste navegador nem no banco.</p>
         {status?.error ? <Alert kind="error">Não foi possível consultar as funções: {status.error}</Alert> : status && (
           <div className="flex flex-wrap gap-2 text-xs">
-            <Badge cls={status.zapi_configured ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"}>Credenciais {status.zapi_configured ? "configuradas" : "ausentes"}</Badge>
-            <Badge cls={status.zapi_connected ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}>Instância {status.zapi_connected ? "conectada" : "desconectada"}</Badge>
+            <Badge cls={status.zapi_configured ? "bg-brand-100 text-brand-800" : "bg-red-100 text-red-800"}>Credenciais {status.zapi_configured ? "configuradas" : "ausentes"}</Badge>
+            <Badge cls={status.zapi_connected ? "bg-brand-100 text-brand-800" : "bg-amber-100 text-amber-800"}>Instância {status.zapi_connected ? "conectada" : "desconectada"}</Badge>
             <Badge cls={status.live_secret_enabled ? "bg-red-100 text-red-800" : "bg-slate-100 text-slate-700"}>Trava de produção no servidor: {status.live_secret_enabled ? "LIBERADA" : "travada"}</Badge>
-            <Badge cls={status.cron_secret_configured ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"}>Cron {status.cron_secret_configured ? "ok" : "sem secret"}</Badge>
-            <Badge cls={status.webhook_secret_configured ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"}>Webhook {status.webhook_secret_configured ? "ok" : "sem secret"}</Badge>
+            <Badge cls={status.cron_secret_configured ? "bg-brand-100 text-brand-800" : "bg-red-100 text-red-800"}>Cron {status.cron_secret_configured ? "ok" : "sem secret"}</Badge>
+            <Badge cls={status.webhook_secret_configured ? "bg-brand-100 text-brand-800" : "bg-red-100 text-red-800"}>Webhook {status.webhook_secret_configured ? "ok" : "sem secret"}</Badge>
           </div>
         )}
         <div className="grid gap-2 sm:grid-cols-[200px_1fr_auto]">

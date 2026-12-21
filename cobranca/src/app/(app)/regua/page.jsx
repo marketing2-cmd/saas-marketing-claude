@@ -86,7 +86,7 @@ export default function Regua() {
 
       {!rules.length && <Empty>Nenhuma etapa. Crie a primeira — por exemplo “3 dias antes do vencimento”.</Empty>}
 
-      <ol className="relative ml-3 border-l-2 border-emerald-200">
+      <ol className="relative ml-3 border-l-2 border-brand-200">
         {Object.keys(byDay).map(Number).sort((a, b) => a - b).map((day) => (
           <li key={day} className="mb-6 ml-6">
             <span className={`absolute -left-[9px] mt-1 h-4 w-4 rounded-full border-2 border-white ${day < 0 ? "bg-sky-500" : day === 0 ? "bg-amber-500" : "bg-red-500"}`} />
@@ -165,7 +165,7 @@ export default function Regua() {
                 <div className="flex flex-wrap gap-1">
                   {WEEKDAYS.map(([n, l]) => (
                     <button type="button" key={n} onClick={() => setEdit({ ...edit, weekdays: edit.weekdays.includes(n) ? edit.weekdays.filter((x) => x !== n) : [...edit.weekdays, n].sort() })}
-                      className={`rounded px-2 py-1 text-xs ${edit.weekdays.includes(n) ? "bg-emerald-700 text-white" : "bg-slate-100"}`}>{l}</button>
+                      className={`rounded px-2 py-1 text-xs ${edit.weekdays.includes(n) ? "bg-brand-700 text-white" : "bg-slate-100"}`}>{l}</button>
                   ))}
                 </div>
               </div>

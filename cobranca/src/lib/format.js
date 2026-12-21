@@ -19,7 +19,7 @@ export const phoneBR = (p) => {
 export const INVOICE_STATUS = {
   open: { label: "Em aberto", cls: "bg-sky-100 text-sky-800" },
   overdue: { label: "Vencida", cls: "bg-red-100 text-red-800" },
-  paid: { label: "Paga", cls: "bg-emerald-100 text-emerald-800" },
+  paid: { label: "Paga", cls: "bg-brand-100 text-brand-800" },
   canceled: { label: "Cancelada", cls: "bg-slate-200 text-slate-700" },
   renegotiated: { label: "Renegociada", cls: "bg-amber-100 text-amber-800" },
 };
@@ -29,7 +29,7 @@ export const MESSAGE_STATUS = {
   sending: { label: "Enviando", cls: "bg-sky-100 text-sky-800" },
   sent: { label: "Enviada", cls: "bg-sky-100 text-sky-800" },
   delivered: { label: "Entregue", cls: "bg-indigo-100 text-indigo-800" },
-  read: { label: "Lida", cls: "bg-emerald-100 text-emerald-800" },
+  read: { label: "Lida", cls: "bg-brand-100 text-brand-800" },
   replied: { label: "Respondida", cls: "bg-violet-100 text-violet-800" },
   failed: { label: "Falhou", cls: "bg-red-100 text-red-800" },
   skipped: { label: "Não enviada", cls: "bg-amber-100 text-amber-800" },

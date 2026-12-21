@@ -15,7 +15,7 @@ function HBars({ rows, format = (v) => v }) {
         <div key={r.label} className="group grid grid-cols-[110px_1fr_auto] items-center gap-2 text-sm" title={`${r.label}: ${format(r.value)}${r.sub ? ` · ${r.sub}` : ""}`}>
           <span className="truncate text-slate-600">{r.label}</span>
           <div className="h-4 rounded bg-slate-100">
-            <div className="h-4 rounded bg-emerald-600 transition-all group-hover:bg-emerald-700" style={{ width: `${(Number(r.value) / max) * 100}%` }} />
+            <div className="h-4 rounded bg-brand-600 transition-all group-hover:bg-brand-700" style={{ width: `${(Number(r.value) / max) * 100}%` }} />
           </div>
           <span className="w-28 text-right tabular-nums text-slate-800">{format(r.value)}</span>
         </div>
@@ -33,7 +33,7 @@ function DailyColumns({ days }) {
       <div className="relative flex h-40 items-end gap-[2px] border-b border-slate-200">
         {days.map((d, i) => (
           <div key={d.day} className="flex h-full flex-1 items-end" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
-            <div className={`w-full rounded-t ${hover === i ? "bg-emerald-800" : "bg-emerald-600"}`}
+            <div className={`w-full rounded-t ${hover === i ? "bg-brand-800" : "bg-brand-600"}`}
               style={{ height: `${Math.max(Number(d.paid) > 0 ? 2 : 0, (Number(d.paid) / max) * 100)}%` }} />
           </div>
         ))}

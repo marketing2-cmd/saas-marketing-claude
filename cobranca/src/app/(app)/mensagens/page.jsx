@@ -10,7 +10,7 @@ const ACTION = { opt_out: "Opt-out (SAIR)", paid_claim: "Informou pagamento", au
 const PAGE = 100;
 
 function Check({ at, label }) {
-  return <span className={`text-xs ${at ? "text-emerald-700" : "text-slate-300"}`} title={at ? `${label}: ${dateTimeBR(at)}` : label}>{at ? "✓" : "·"} {label}</span>;
+  return <span className={`text-xs ${at ? "text-brand-700" : "text-slate-300"}`} title={at ? `${label}: ${dateTimeBR(at)}` : label}>{at ? "✓" : "·"} {label}</span>;
 }
 
 export default function Mensagens() {
@@ -63,7 +63,7 @@ export default function Mensagens() {
 
       <div className="mb-3 flex gap-1 border-b">
         {[["out", "Enviadas pelo sistema"], ["in", "Recebidas dos clientes"]].map(([k, l]) => (
-          <button key={k} onClick={() => { setTab(k); setPage(0); }} className={`px-3 py-2 text-sm ${tab === k ? "border-b-2 border-emerald-700 font-medium text-emerald-800" : "text-slate-500"}`}>{l}</button>
+          <button key={k} onClick={() => { setTab(k); setPage(0); }} className={`px-3 py-2 text-sm ${tab === k ? "border-b-2 border-brand-700 font-medium text-brand-800" : "text-slate-500"}`}>{l}</button>
         ))}
       </div>
 

@@ -16,7 +16,7 @@ function ContactBadge({ c }) {
   if (!c.phone) return <Badge cls="bg-slate-100 text-slate-600">Sem telefone</Badge>;
   if (!c.whatsapp_opt_in) return <Badge cls="bg-amber-100 text-amber-800">Sem autorização</Badge>;
   if (c.automation_paused) return <Badge cls="bg-slate-200 text-slate-700">Pausado</Badge>;
-  return <Badge cls="bg-emerald-100 text-emerald-800">Autorizado</Badge>;
+  return <Badge cls="bg-brand-100 text-brand-800">Autorizado</Badge>;
 }
 
 export default function Clientes() {
@@ -182,7 +182,7 @@ export default function Clientes() {
               <ul className="space-y-1">
                 {detail.log.map((l) => (
                   <li key={l.id} className="flex items-center gap-2">
-                    {l.action === "opt_in" || l.action === "unblock" ? <ShieldCheck size={14} className="text-emerald-700" /> : l.action === "pause" || l.action === "resume" ? <PauseCircle size={14} /> : <ShieldOff size={14} className="text-red-700" />}
+                    {l.action === "opt_in" || l.action === "unblock" ? <ShieldCheck size={14} className="text-brand-700" /> : l.action === "pause" || l.action === "resume" ? <PauseCircle size={14} /> : <ShieldOff size={14} className="text-red-700" />}
                     <span>{dateTimeBR(l.created_at)}</span>
                     <b>{{ opt_in: "Autorizou", opt_out: "Retirou autorização", block: "Bloqueado", unblock: "Desbloqueado", pause: "Pausado", resume: "Retomado" }[l.action]}</b>
                     <span className="text-slate-500">{l.source || l.notes || ""}</span>
