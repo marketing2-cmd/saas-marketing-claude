@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 const PUBLIC_PATHS = ["/login"];
 
-// Gate de páginas: sem sessão -> /login; papel "pending" -> /aguardando.
+// Gate de páginas: sem sessão -> /login; papel "pending" ou "rejected" -> /aguardando.
 // A segurança real dos dados é o RLS no banco; isto só organiza a navegação.
 export async function proxy(request) {
   let response = NextResponse.next({ request });
@@ -38,6 +38,13 @@ export async function proxy(request) {
   const role = profile?.role ?? "pending";
 
   if (role === "pending") return pathname === "/aguardando" ? response : redirect("/aguardando");
+  if (role === "rejected") {
+    if (pathname === "/aguardando") return response;
+    const url = request.nextUrl.clone();
+    url.pathname = "/aguardando";
+    url.search = "?recusado=1";
+    return NextResponse.redirect(url);
+  }
   if (PUBLIC_PATHS.includes(pathname) || pathname === "/aguardando") return redirect("/");
   if (["/usuarios", "/configuracoes"].some((p) => pathname.startsWith(p)) && role !== "admin") {
     return redirect("/");

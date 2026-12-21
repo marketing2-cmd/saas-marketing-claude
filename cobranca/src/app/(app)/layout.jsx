@@ -10,6 +10,7 @@ export default async function AppLayout({ children }) {
   const { data: profile } = await supabase
     .from("profiles").select("id, email, full_name, role").eq("id", data.claims.sub).maybeSingle();
   if (!profile || profile.role === "pending") redirect("/aguardando");
+  if (profile.role === "rejected") redirect("/aguardando?recusado=1");
 
   return (
     <AppProvider profile={profile}>

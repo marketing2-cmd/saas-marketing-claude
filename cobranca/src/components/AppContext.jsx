@@ -13,9 +13,23 @@ export function AppProvider({ profile, children }) {
   }, []);
   useEffect(() => { reloadSettings(); }, [reloadSettings]);
 
+  // pedidos de acesso aguardando aprovação (só admins enxergam outros perfis)
+  const [pendingCount, setPendingCount] = useState(0);
+  const reloadPending = useCallback(async () => {
+    if (profile?.role !== "admin") return;
+    const { count } = await supabaseBrowser().from("profiles")
+      .select("id", { count: "exact", head: true }).eq("role", "pending");
+    setPendingCount(count ?? 0);
+  }, [profile?.role]);
+  useEffect(() => {
+    reloadPending();
+    const t = setInterval(reloadPending, 60_000);
+    return () => clearInterval(t);
+  }, [reloadPending]);
+
   const role = profile?.role;
   const value = {
-    profile, settings, reloadSettings,
+    profile, settings, reloadSettings, pendingCount, reloadPending,
     isAdmin: role === "admin",
     canEdit: role === "admin" || role === "operator",
   };

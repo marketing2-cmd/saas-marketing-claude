@@ -20,7 +20,7 @@ const NAV = [
   { href: "/regua", label: "Régua de automação", icon: Workflow },
   { href: "/mensagens", label: "Histórico de mensagens", icon: History },
   { href: "/configuracoes", label: "Configurações", icon: Settings, admin: true },
-  { href: "/usuarios", label: "Usuários", icon: ShieldCheck, admin: true },
+  { href: "/usuarios", label: "Usuários e acessos", icon: ShieldCheck, admin: true, badge: true },
 ];
 
 function PauseButton() {
@@ -69,7 +69,7 @@ function PauseButton() {
 }
 
 export default function Shell({ children }) {
-  const { profile, settings, isAdmin, canEdit } = useApp();
+  const { profile, settings, isAdmin, canEdit, pendingCount } = useApp();
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -94,12 +94,15 @@ export default function Shell({ children }) {
           <div className="text-xs font-medium">{mode ? `Modo ${mode.label.toLowerCase()}` : ""}</div>
         </div>
         <nav className="flex-1 space-y-0.5 p-2">
-          {items.map(({ href, label, icon: Icon }) => {
+          {items.map(({ href, label, icon: Icon, badge }) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <Link key={href} href={href} onClick={() => setOpen(false)}
                 className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${active ? "bg-brand-500 font-bold text-ink shadow-[0_8px_20px_-10px_rgba(255,90,31,.8)]" : "text-neutral-400 hover:bg-neutral-900 hover:text-white"}`}>
                 <Icon size={16} /> {label}
+                {badge && pendingCount > 0 && (
+                  <span className={`ml-auto rounded-full px-1.5 text-xs font-bold ${active ? "bg-ink text-brand-500" : "bg-brand-500 text-ink"}`}>{pendingCount}</span>
+                )}
               </Link>
             );
           })}
@@ -118,6 +121,11 @@ export default function Shell({ children }) {
           {settings?.automations_paused
             ? <Badge cls="bg-red-100 text-red-800">Automações pausadas{settings.paused_reason ? ` — ${settings.paused_reason}` : ""}</Badge>
             : <Badge cls="bg-brand-100 text-brand-800">Automações ativas</Badge>}
+          {isAdmin && pendingCount > 0 && (
+            <Link href="/usuarios" className="rounded-full bg-brand-500 px-2.5 py-0.5 text-xs font-bold text-ink hover:bg-brand-400">
+              {pendingCount} {pendingCount === 1 ? "pedido de acesso" : "pedidos de acesso"}
+            </Link>
+          )}
           <div className="ml-auto"><PauseButton /></div>
         </header>
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-6">{children}</main>
